@@ -1,3 +1,5 @@
+// 验证同一途遇号的多签名账户绑定及独立撤销。
+
 import { describe, expect, it } from 'vitest';
 import { readActiveSigner, readSignerByAccountId, readUserByTuyuId } from '../account/cloud/repository';
 import type { TuyuSignerRow, UserRow } from '../src/types';

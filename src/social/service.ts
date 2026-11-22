@@ -1,3 +1,5 @@
+// 处理游记创建和公开查询，生成对外游记数据。
+
 import { ApiError, jsonResponse, readJson } from '../shared/api';
 import { createId } from '../shared/ids';
 import { requireSession } from '../request_guard';

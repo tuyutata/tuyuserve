@@ -1,3 +1,5 @@
+// 提供测试用数据库、KV、R2、身份数据和HTTP请求辅助方法。
+
 import type {
   CatalogListingRow, Env, LoginChallengeRow,
   MerchantGrantRow, MerchantInstanceRow, SessionState, TripPostRow, TuyuSignerRow, UserRow,

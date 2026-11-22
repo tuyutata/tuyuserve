@@ -1,3 +1,5 @@
+// 定义服务环境绑定、账户与商家角色及业务数据库行类型。
+
 export type ProductId =
   | 'tuyulove'
   | 'tuyulife'

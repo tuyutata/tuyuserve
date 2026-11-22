@@ -1,3 +1,5 @@
+// 在数据库中保存和读取会话，并实时核对签名账户绑定及有效期。
+
 import { sha256Hex } from '../../src/shared/hash';
 import type { Env, ProductId, SessionState } from '../../src/types';
 

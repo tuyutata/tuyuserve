@@ -1,3 +1,5 @@
+// 接收Worker请求，检查安全传输并统一转换业务错误响应。
+
 import { route } from './routes';
 import { ApiError, jsonResponse } from './shared/api';
 import { assertSecureRequest } from './request_guard';

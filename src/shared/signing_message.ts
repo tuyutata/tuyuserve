@@ -1,3 +1,5 @@
+// 使用途遇独立签名域和SCALE编码构造登录摘要，提供字节与十六进制转换。
+
 import { blake2AsU8a } from '@polkadot/util-crypto/blake2';
 
 // 独立途遇签名域。登录只签固定域、op_tag 和 SCALE payload 的 Blake2-256 摘要。

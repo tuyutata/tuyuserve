@@ -1,3 +1,5 @@
+// 以HTTPS运行途遇业务Worker，将请求和存储适配到Linux环境。
+
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:https';
 import { Readable } from 'node:stream';

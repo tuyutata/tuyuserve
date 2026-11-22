@@ -1,3 +1,5 @@
+// 验签并发布旅行服务，校验载荷并从签名原文还原公开详情。
+
 import { verifyWalletSignature } from '../../account/cloud/signature';
 import { ApiError, jsonResponse, readJson } from '../shared/api';
 import { assertAccountId, assertInstanceId } from '../shared/ids';

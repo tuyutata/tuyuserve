@@ -1,3 +1,5 @@
+// 按产品和平台解析安装包指针，提供跳转及支持范围请求的对象下载。
+
 import type { Env } from './types';
 
 const DOWNLOAD_ORIGIN = 'https://download.tuyulove.com';

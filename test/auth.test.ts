@@ -1,3 +1,5 @@
+// 验证登录挑战、签名账户、会话范围、过期和重放防护。
+
 import { cryptoWaitReady, sr25519PairFromSeed, sr25519Sign } from '@polkadot/util-crypto';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { createLoginChallenge, createSession, logout } from '../account/cloud/service';

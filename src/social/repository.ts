@@ -1,3 +1,5 @@
+// 按幂等键保存游记并查询公开游记列表。
+
 import type { Env, TripPostRow } from '../types';
 
 export async function readTripByIdempotency(

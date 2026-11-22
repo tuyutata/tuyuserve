@@ -1,3 +1,5 @@
+// 使用真实PostgreSQL验证迁移归档、失败恢复及构建和导出的前置约束。
+
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { access, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';

@@ -1,3 +1,5 @@
+//! 实现PostgreSQL管理员记录的查询、增删、改名和状态更新。
+
 use time::OffsetDateTime;
 use tokio_postgres::{GenericClient, Row};
 use uuid::Uuid;

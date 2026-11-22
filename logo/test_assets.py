@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""只检查TuyuServe本仓已登记图片，不读取其它产品目录或生成外仓产物。"""
+"""校验本仓登记图标的路径、尺寸和内容一致性。"""
 
 from __future__ import annotations
 

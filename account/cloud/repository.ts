@@ -1,3 +1,5 @@
+// 查询途遇主体及其有效签名账户绑定。
+
 import type { Env, TuyuSignerRow, UserRow } from '../../src/types';
 
 export async function readUserByTuyuId(env: Env, tuyuId: string): Promise<UserRow | null> {

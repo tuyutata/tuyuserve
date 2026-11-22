@@ -1,3 +1,5 @@
+// 构建Linux ARM64服务安装包，收集运行依赖、数据库工具和许可证。
+
 import { availableParallelism } from 'node:os';
 import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';

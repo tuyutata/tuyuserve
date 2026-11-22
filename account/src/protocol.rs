@@ -1,3 +1,5 @@
+//! 解析途遇账户二维码，构造登录挑战和签名摘要并验证响应。
+
 use blake2::{
     Blake2bVar,
     digest::{Update, VariableOutput},

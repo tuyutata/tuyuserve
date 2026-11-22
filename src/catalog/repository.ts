@@ -1,3 +1,5 @@
+// 读写签名旅行服务索引，支持幂等发布和公开列表查询。
+
 import type { CatalogListingRow, Env, ServiceKind } from '../types';
 
 export async function readListingByIdempotencyKey(

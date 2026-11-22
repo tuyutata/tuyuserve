@@ -1,3 +1,5 @@
+// 验证HTTPS请求、HSTS、安全公开地址和认证入口约束。
+
 import { describe, expect, it } from 'vitest';
 import worker from '../src/index';
 import { assertSecurePublicUrl } from '../src/request_guard';

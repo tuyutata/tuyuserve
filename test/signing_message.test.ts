@@ -1,3 +1,5 @@
+// 验证途遇签名域、稳定摘要及目标产品和账户绑定。
+
 import { describe, expect, it } from 'vitest';
 import { buildLoginScalePayload } from '../account/cloud/service';
 import { bytesToHex, OP_SIGN_TUYU_LOGIN, signingMessage, TUYU_SIGN_DOMAIN } from '../src/shared/signing_message';

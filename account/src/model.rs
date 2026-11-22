@@ -1,3 +1,5 @@
+//! 定义管理员状态、已验证身份、本地会话及授权断言的数据结构。
+
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
@@ -69,7 +71,7 @@ impl VerifiedAdministrator {
             || !public_key_fingerprint
                 .bytes()
                 .all(|value| value.is_ascii_digit() || (b'a'..=b'f').contains(&value))
-            || expires_at_millis <= crate::session::now_millis()
+            || expires_at_millis <= crate::now_millis()
         {
             return Err(Error::new(
                 ErrorKind::InvalidIdentity,

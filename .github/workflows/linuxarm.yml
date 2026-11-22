@@ -1,3 +1,5 @@
+# 执行途遇服务端LinuxARM目标的完整产品构建流程。
+
 name: tuyuserve.linux-arm
 run-name: tuyuserve.linux-arm·${{ github.run_number }}
 'on':

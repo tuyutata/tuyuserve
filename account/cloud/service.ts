@@ -1,3 +1,5 @@
+// 生成登录挑战、验证钱包签名并创建或注销途遇会话。
+
 import { readActiveSigner, readUserByTuyuId } from './repository';
 import { ApiError, jsonResponse, parsePositiveInt, readJson } from '../../src/shared/api';
 import {

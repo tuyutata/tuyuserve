@@ -1,3 +1,5 @@
+//! 验证账户二维码规范、冻结登录向量及授权范围字段的签名绑定。
+
 use serde_json::Value;
 use tuyu_account::{
     LoginChallenge, LoginResponse, TUYU_PROTOCOL, TUYU_VERSION, login_signing_digest,

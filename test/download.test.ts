@@ -1,3 +1,5 @@
+// 验证商家端和厂家端安装包指针、平台约束及对象下载行为。
+
 import { describe, expect, it } from 'vitest';
 import { installerDownload, installerRedirect } from '../src/download';
 import { createTestEnv } from './support';

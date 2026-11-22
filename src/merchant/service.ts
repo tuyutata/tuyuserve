@@ -1,3 +1,5 @@
+// 注册商家实例，管理管理员授权与撤销并记录安全事件。
+
 import { readUserByTuyuId } from '../../account/cloud/repository';
 import { ApiError, jsonResponse, readJson } from '../shared/api';
 import {

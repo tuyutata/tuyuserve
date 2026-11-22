@@ -1,3 +1,5 @@
+// 分派账户、商家、旅行服务、游记及安装包HTTP接口。
+
 import { createLoginChallenge, createSession, logout } from '../account/cloud/service';
 import { catalogListing, discoverListings, publishListing } from './catalog/service';
 import {

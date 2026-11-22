@@ -1,3 +1,5 @@
+// 以PostgreSQL和本地对象存储实现业务所需的数据库、KV与R2接口。
+
 import { createHash } from 'node:crypto';
 import { mkdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';

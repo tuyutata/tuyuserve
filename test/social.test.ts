@@ -1,3 +1,5 @@
+// 验证游记幂等写入及公开响应的会话令牌隔离。
+
 import { describe, expect, it } from 'vitest';
 import { storeSession } from '../account/cloud/session';
 import { createTrip, publicTrips } from '../src/social/service';

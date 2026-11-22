@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# 卸载Linux程序和系统服务，保留数据库、对象数据及配置。
+
 set -euo pipefail
 
 if [[ "$(id -u)" -ne 0 ]]; then

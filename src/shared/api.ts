@@ -1,3 +1,5 @@
+// 定义HTTP业务错误，解析JSON和分页参数并生成统一响应。
+
 const SECURITY_HEADERS: Record<string, string> = {
   'content-type': 'application/json; charset=utf-8',
   'strict-transport-security': 'max-age=63072000; includeSubDomains; preload',

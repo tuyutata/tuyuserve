@@ -1,3 +1,5 @@
+//! 验证本地会话隔离、退出及账户根入口的真实实现归属。
+
 use time::OffsetDateTime;
 use tuyu_account::{AccountService, ErrorKind, VerifiedAdministrator};
 use uuid::Uuid;
@@ -38,4 +40,22 @@ fn logout_removes_only_the_local_session() {
         service.require_session().unwrap_err().kind,
         ErrorKind::NotAuthenticated
     );
+}
+
+// 账户根入口拥有真实服务和会话逻辑，保留原唯一公开合同。
+#[test]
+fn account_entry_contains_service_error_and_session_implementation() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    let source = std::fs::read_to_string(root.join("src/lib.rs")).unwrap();
+    assert!(source.contains("pub struct AccountService"));
+    assert!(source.contains("pub enum ErrorKind"));
+    assert!(source.contains("struct SessionStore"));
+    assert!(
+        !source
+            .lines()
+            .any(|line| line.trim_start().starts_with("pub mod "))
+    );
+    for relative in ["src/service.rs", "src/error.rs", "src/session.rs"] {
+        assert!(!root.join(relative).exists(), "{relative}");
+    }
 }

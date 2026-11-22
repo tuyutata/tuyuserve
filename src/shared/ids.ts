@@ -1,3 +1,5 @@
+// 生成随机业务标识并校验途遇号、账户、实例、设备和产品标识。
+
 import type { ProductId } from '../types';
 
 export function createId(prefix: string): string {

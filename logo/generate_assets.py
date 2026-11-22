@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate all Tuyu product logo copies from the TuyuServe authority."""
+"""从途遇服务端权威图标生成各产品的平台图标副本和资源登记。"""
 
 from __future__ import annotations
 

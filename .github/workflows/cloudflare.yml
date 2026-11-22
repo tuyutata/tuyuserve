@@ -1,3 +1,5 @@
+# 执行途遇服务端Cloudflare目标的本仓自动化流程。
+
 name: tuyuserve.cloudflare
 run-name: tuyuserve.cloudflare·${{ github.run_number }}
 'on':

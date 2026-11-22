@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# 安装或回滚Linux ARM64服务及PostgreSQL服务，保留业务数据和配置。
+
 set -euo pipefail
 
 machine="$(uname -m)"

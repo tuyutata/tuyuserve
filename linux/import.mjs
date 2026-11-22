@@ -1,3 +1,5 @@
+// 校验Cloudflare归档并导入PostgreSQL和对象目录，失败时恢复备份。
+
 import { createHash } from 'node:crypto';
 import {
   cp, lstat, mkdir, mkdtemp, readFile, readdir, realpath, rename, rm, writeFile,

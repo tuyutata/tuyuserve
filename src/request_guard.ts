@@ -1,3 +1,5 @@
+// 校验安全请求、公开地址和会话，并实时检查商家授权。
+
 import { ApiError } from './shared/api';
 import { readSession } from '../account/cloud/session';
 import { readMerchantRole } from './merchant/repository';

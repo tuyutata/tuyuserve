@@ -1,3 +1,5 @@
+// 查询商家实例及途遇主体的商家管理员权限。
+
 import type { Env, MerchantInstanceRow, MerchantRole } from '../types';
 
 export async function readMerchantInstance(
