@@ -1,4 +1,4 @@
-//! 管理本地管理员、扫码登录和短期授权断言，统一公开账户接口。
+//! 管理本地管理员、扫码登录和短期授权断言，统一公开账户接口。 / Manage local administrators, QR login, and short-lived authorization assertions through the shared public account interface.
 
 mod model;
 mod protocol;

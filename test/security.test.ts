@@ -1,4 +1,4 @@
-// 验证HTTPS请求、HSTS、安全公开地址和认证入口约束。
+// 验证HTTPS请求、HSTS、安全公开地址和认证入口约束。 / Verify HTTPS requests, HSTS, safe public addresses, and authentication entry-point constraints.
 
 import { describe, expect, it } from 'vitest';
 import worker from '../src/index';

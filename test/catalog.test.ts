@@ -1,4 +1,4 @@
-// 验证旅行服务签名发布、篡改拒绝及版本乱序处理。
+// 验证旅行服务签名发布、篡改拒绝及版本乱序处理。 / Verify signed travel-service publication, tampering rejection, and out-of-order version handling.
 
 import { cryptoWaitReady, sr25519PairFromSeed, sr25519Sign } from '@polkadot/util-crypto';
 import { beforeAll, describe, expect, it } from 'vitest';

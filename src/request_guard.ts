@@ -1,4 +1,4 @@
-// 校验安全请求、公开地址和会话，并实时检查商家授权。
+// 校验安全请求、公开地址和会话，并实时检查商家授权。 / Validate secure requests, public addresses, and sessions, and check merchant authorization against current state.
 
 import { ApiError } from './shared/api';
 import { readSession } from '../account/cloud/session';
@@ -47,7 +47,7 @@ export async function requireMerchantSession(
   roles: MerchantRole[] = ['MERCHANT_OWNER', 'MERCHANT_ADMIN'],
 ): Promise<SessionState> {
   const session = await requireSession(request, env, 'tuyubooking');
-  // 中文注释：商家授权属于商家模块，每次请求实时读取，绝不写入账户会话。
+  // 中文注释：商家授权属于商家模块，每次请求实时读取，绝不写入账户会话。 / Merchant authorization belongs to the merchant module and is read afresh for every request; never copy it into an account session.
   const role = await readMerchantRole(env, instanceId, session.tuyu_id);
   if (role === null || !roles.includes(role)) {
     throw new ApiError(403, 'merchant_access_denied', '商家端管理员权限不足');

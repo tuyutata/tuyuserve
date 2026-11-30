@@ -1,4 +1,4 @@
-// 验证游记幂等写入及公开响应的会话令牌隔离。
+// 验证游记幂等写入及公开响应的会话令牌隔离。 / Verify idempotent travel-journal writes and isolation of session tokens from public responses.
 
 import { describe, expect, it } from 'vitest';
 import { storeSession } from '../account/cloud/session';

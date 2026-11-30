@@ -1,4 +1,4 @@
-// 计算字节内容的SHA-256十六进制摘要。
+// 计算字节内容的SHA-256十六进制摘要。 / Compute the SHA-256 hexadecimal digest of byte contents.
 
 export async function sha256Hex(value: string | Uint8Array): Promise<string> {
   const bytes = Uint8Array.from(

@@ -1,4 +1,4 @@
-// 验证途遇签名域、稳定摘要及目标产品和账户绑定。
+// 验证途遇签名域、稳定摘要及目标产品和账户绑定。 / Verify the Tuyu signing domain, stable digests, and target-product and account binding.
 
 import { describe, expect, it } from 'vitest';
 import { buildLoginScalePayload } from '../account/cloud/service';

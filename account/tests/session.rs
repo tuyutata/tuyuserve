@@ -1,4 +1,4 @@
-//! 验证本地会话隔离、退出及账户根入口的真实实现归属。
+//! 验证本地会话隔离、退出及账户根入口的真实实现归属。 / Verify local-session isolation, logout, and ownership of the actual implementation behind the account root entry point.
 
 use time::OffsetDateTime;
 use tuyu_account::{AccountService, ErrorKind, VerifiedAdministrator};
@@ -42,7 +42,7 @@ fn logout_removes_only_the_local_session() {
     );
 }
 
-// 账户根入口拥有真实服务和会话逻辑，保留原唯一公开合同。
+// 账户根入口拥有真实服务和会话逻辑，保留原唯一公开合同。 / The account root entry point owns the actual service and session logic and retains the original sole public contract.
 #[test]
 fn account_entry_contains_service_error_and_session_implementation() {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));

@@ -1,4 +1,4 @@
-// 验证登录挑战、签名账户、会话范围、过期和重放防护。
+// 验证登录挑战、签名账户、会话范围、过期和重放防护。 / Verify login challenges, signing accounts, session scope, expiry, and replay protection.
 
 import { cryptoWaitReady, sr25519PairFromSeed, sr25519Sign } from '@polkadot/util-crypto';
 import { beforeAll, describe, expect, it } from 'vitest';

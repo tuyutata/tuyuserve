@@ -1,4 +1,4 @@
-// 使用真实PostgreSQL验证迁移归档、失败恢复及构建和导出的前置约束。
+// 使用真实PostgreSQL验证迁移归档、失败恢复及构建和导出的前置约束。 / Use an actual PostgreSQL instance to verify migration archives, recovery from failure, and prerequisites for building and exporting.
 
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -21,7 +21,7 @@ function command(path, args) {
 }
 
 async function withPostgres(run) {
-  // 中文注释：PostgreSQL Unix Socket 有严格路径长度上限，测试根目录必须保持短路径。
+  // 中文注释：PostgreSQL Unix Socket 有严格路径长度上限，测试根目录必须保持短路径。 / PostgreSQL Unix sockets have strict path-length limits, so the test root must use a short path.
   const root = await mkdtemp('/tmp/tuyuserve-import-pg-');
   const database = join(root, 'database');
   const socket = join(root, 'socket');
@@ -142,7 +142,7 @@ test('Linux构建要求CI和Release显式目录，缺项时不取包或写盘', 
   const start = source.indexOf("if (process.platform !== 'linux'");
   const end = source.indexOf('const runtimeLock =', start);
   assert.ok(start >= 0 && end > start);
-  // 执行真实构建前置控制流，只替换宿主事实与只读 uname；不装入后面的读取、下载或写盘命令。
+  // 执行真实构建前置控制流，只替换宿主事实与只读 uname；不装入后面的读取、下载或写盘命令。 / Execute the actual build prerequisite control flow, replacing only host facts and read-only uname; do not load the subsequent read, download, or disk-write commands.
   const prepare = environment => runInNewContext(source.slice(start, end) + '\n({output, work, stage})', {
     process: { platform: 'linux', arch: 'arm64', env: environment }, resolve, join,
     spawnSync: (command, args) => {

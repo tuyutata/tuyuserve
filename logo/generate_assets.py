@@ -37,7 +37,7 @@ ANDROID_SPLASH = {
     "xxxhdpi": 512,
 }
 
-# Android 前景按 108dp 画布中的 66dp 安全区域缩放，底色独立铺满。
+# Android 前景按 108dp 画布中的 66dp 安全区域缩放，底色独立铺满。 / Scale the Android foreground into the 66dp safe area of a 108dp canvas, with an independent background filling the canvas.
 ANDROID_PRODUCTS = (
     "tuyubooking/app", "tuyufactory/app", "tuyulove", "tuyulife",
 )
@@ -130,7 +130,7 @@ def main() -> None:
         raise SystemExit(f"正式位图必须为 500x500，当前为 {source.size}")
 
     if args.android_only:
-        # 原平台副本原地保留，只纠正已完成工程改名后的登记路径。
+        # 原平台副本原地保留，只纠正已完成工程改名后的登记路径。 / Retain existing platform copies in place; correct only registered paths following the completed project renaming.
         manifest = json.loads((HERE / "manifest.json").read_text())
         for item in manifest["images"] + manifest["windows_icons"]:
             item["path"] = item["path"].replace("tuyubooking/desktop/", "tuyubooking/app/")
@@ -146,8 +146,8 @@ def main() -> None:
         render(source, size, target)
         outputs.append((target, f"canonical-{size}"))
 
-    # 页面 Logo 直接位于产品工程根；macOS、Windows 使用已整合的原生资源路径。
-    # iOS 资源目录保持原结构，不重新创建已删除的包装目录。
+    # 页面 Logo 直接位于产品工程根；macOS、Windows 使用已整合的原生资源路径。 / Page logos reside directly at the product project root; macOS and Windows use the consolidated native resource paths.
+    # iOS 资源目录保持原结构，不重新创建已删除的包装目录。 / Keep the original iOS resource layout without recreating removed wrapper directories.
     page_assets = (
         ROOT / "tuyulove/tuyu_logo.png",
         ROOT / "tuyulife/tuyu_logo.png",

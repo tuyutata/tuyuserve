@@ -1,4 +1,4 @@
-# 执行途遇服务端LinuxARM目标的完整产品构建流程。
+# 执行途遇服务端LinuxARM目标的完整产品构建流程。 / Run the complete product build flow for the TuyuServe LinuxARM target.
 
 name: tuyuserve.linux-arm
 run-name: tuyuserve.linux-arm·${{ github.run_number }}

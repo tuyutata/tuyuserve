@@ -1,4 +1,4 @@
-// 查询商家实例及途遇主体的商家管理员权限。
+// 查询商家实例及途遇主体的商家管理员权限。 / Query merchant instances and merchant-administrator permissions for Tuyu principals.
 
 import type { Env, MerchantInstanceRow, MerchantRole } from '../types';
 

@@ -60,7 +60,7 @@ class OwnedAssetTests(unittest.TestCase):
                 owned_path(path)
 
     def test_image_path_cannot_be_replaced_by_a_symbolic_link(self) -> None:
-        # 合成反例只在本产品target当前测试工作根生成，退出自动清理。
+        # 合成反例只在本产品target当前测试工作根生成，退出自动清理。 / Generate synthetic negative cases only in this product's current test workspace under target and clean them up automatically on exit.
         supplied = Path(os.environ.get("TMPDIR", str(ROOT / "target/cloudflare/test")))
         if ROOT / "target" not in supplied.resolve().parents:
             raise ValueError("asset fixture must belong to product target")

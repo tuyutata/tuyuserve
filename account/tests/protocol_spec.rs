@@ -1,4 +1,4 @@
-//! 依据固定协议样例核对途遇v1登录载荷和签名摘要。
+//! 依据固定协议样例核对途遇v1登录载荷和签名摘要。 / Check the Tuyu v1 login payload and signing digest against fixed protocol examples.
 
 use schnorrkel::{ExpansionMode, MiniSecretKey, PublicKey, Signature, signing_context};
 use serde_json::Value;

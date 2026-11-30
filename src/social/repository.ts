@@ -1,4 +1,4 @@
-// 按幂等键保存游记并查询公开游记列表。
+// 按幂等键保存游记并查询公开游记列表。 / Store travel journals by idempotency key and query the public travel-journal list.
 
 import type { Env, TripPostRow } from '../types';
 

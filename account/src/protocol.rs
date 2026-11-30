@@ -1,4 +1,4 @@
-//! 解析途遇账户二维码，构造登录挑战和签名摘要并验证响应。
+//! 解析途遇账户二维码，构造登录挑战和签名摘要并验证响应。 / Parse Tuyu account QR codes, construct login challenges and signing digests, and verify responses.
 
 use blake2::{
     Blake2bVar,

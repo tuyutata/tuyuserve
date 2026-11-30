@@ -1,4 +1,4 @@
-// 在确认停止写入后导出Cloudflare数据库、KV与R2对象归档。
+// 在确认停止写入后导出Cloudflare数据库、KV与R2对象归档。 / Export Cloudflare database, KV, and R2 object archives after confirming that writes have stopped.
 
 import { createHash } from 'node:crypto';
 import {

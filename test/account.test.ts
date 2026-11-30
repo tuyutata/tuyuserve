@@ -1,4 +1,4 @@
-// 验证同一途遇号的多签名账户绑定及独立撤销。
+// 验证同一途遇号的多签名账户绑定及独立撤销。 / Verify multiple signing-account bindings for one Tuyu ID and their independent revocation.
 
 import { describe, expect, it } from 'vitest';
 import { readActiveSigner, readSignerByAccountId, readUserByTuyuId } from '../account/cloud/repository';

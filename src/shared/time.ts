@@ -1,4 +1,4 @@
-// 提供当前毫秒时间及相对过期时间计算。
+// 提供当前毫秒时间及相对过期时间计算。 / Provide the current time in milliseconds and relative-expiry calculations.
 
 export function nowMs(): number {
   return Date.now();

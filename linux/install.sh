@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 安装或回滚Linux ARM64服务及PostgreSQL服务，保留业务数据和配置。
+# 安装或回滚Linux ARM64服务及PostgreSQL服务，保留业务数据和配置。 / Install or roll back the Linux ARM64 and PostgreSQL services while preserving business data and configuration.
 
 set -euo pipefail
 
@@ -215,7 +215,7 @@ if [[ "$("${psql[@]}" --tuples-only --no-align \
   --command="SELECT 1 FROM pg_roles WHERE rolname = 'tuyuserve_app'")" != "1" ]]; then
   "${psql[@]}" --command='CREATE ROLE tuyuserve_app LOGIN'
 fi
-# 中文注释：密码只经标准输入送入 psql，不进入进程参数或日志。
+# 中文注释：密码只经标准输入送入 psql，不进入进程参数或日志。 / Pass passwords to psql only through standard input, never through process arguments or logs.
 printf "ALTER ROLE tuyuserve_app PASSWORD '%s';\n" "$postgres_password" | "${psql[@]}"
 if [[ "$("${psql[@]}" --tuples-only --no-align \
   --command="SELECT 1 FROM pg_database WHERE datname = 'tuyuserve'")" != "1" ]]; then

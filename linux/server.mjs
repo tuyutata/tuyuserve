@@ -1,4 +1,4 @@
-// 以HTTPS运行途遇业务Worker，将请求和存储适配到Linux环境。
+// 以HTTPS运行途遇业务Worker，将请求和存储适配到Linux环境。 / Run the Tuyu business Worker over HTTPS, adapting requests and storage to Linux.
 
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:https';
@@ -65,7 +65,7 @@ server.listen(port, host);
 
 function shutdown() {
   server.close(async () => {
-    // 中文注释：先停止接收请求，再等待 PostgreSQL 连接池完全关闭后退出。
+    // 中文注释：先停止接收请求，再等待 PostgreSQL 连接池完全关闭后退出。 / Stop accepting requests first, then wait for the PostgreSQL connection pool to close completely before exiting.
     await storage.close();
     process.exit(0);
   });

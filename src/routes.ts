@@ -1,4 +1,4 @@
-// 分派账户、商家、旅行服务、游记及安装包HTTP接口。
+// 分派账户、商家、旅行服务、游记及安装包HTTP接口。 / Route HTTP interfaces for accounts, merchants, travel services, travel journals, and installation packages.
 
 import { createLoginChallenge, createSession, logout } from '../account/cloud/service';
 import { catalogListing, discoverListings, publishListing } from './catalog/service';

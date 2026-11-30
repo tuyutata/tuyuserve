@@ -1,4 +1,4 @@
-# TuyuServe 是独立 Worker，不复用 CitizenServe 的物理资源、路由或凭据。
+# TuyuServe 是独立 Worker，不复用 CitizenServe 的物理资源、路由或凭据。 / TuyuServe is an independent Worker and does not reuse CitizenServe physical resources, routes, or credentials.
 name = "tuyuserve"
 main = "src/index.ts"
 compatibility_date = "2026-08-24"
@@ -14,7 +14,7 @@ binding = "DB"
 database_name = "tuyuserve"
 database_id = "00000000-0000-0000-0000-000000000000"
 
-# Session 明文只返回客户端，KV 键和 D1 索引只使用 Token 的 SHA-256。
+# Session 明文只返回客户端；会话只存于 D1，以 Token 的 SHA-256 定位，不写 KV 会话副本。 / Return the plaintext session token only to the client; store sessions only in D1, indexed by the token SHA-256, without a KV session copy.
 [[kv_namespaces]]
 binding = "SESSION_CACHE"
 id = "00000000000000000000000000000000"

@@ -1,8 +1,8 @@
-// 使用途遇独立签名域和SCALE编码构造登录摘要，提供字节与十六进制转换。
+// 使用途遇独立签名域和SCALE编码构造登录摘要，提供字节与十六进制转换。 / Construct login digests using the independent Tuyu signing domain and SCALE encoding, and provide byte/hexadecimal conversion.
 
 import { blake2AsU8a } from '@polkadot/util-crypto/blake2';
 
-// 独立途遇签名域。登录只签固定域、op_tag 和 SCALE payload 的 Blake2-256 摘要。
+// 独立途遇签名域。登录只签固定域、op_tag 和 SCALE payload 的 Blake2-256 摘要。 / Independent Tuyu signing domain. Login signs only the Blake2-256 digest of the fixed domain, op_tag, and SCALE payload.
 export const TUYU_SIGN_DOMAIN = [0x54, 0x55, 0x59, 0x55];
 export const OP_SIGN_TUYU_LOGIN = 0x01;
 

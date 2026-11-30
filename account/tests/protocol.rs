@@ -1,4 +1,4 @@
-//! 验证账户二维码规范、冻结登录向量及授权范围字段的签名绑定。
+//! 验证账户二维码规范、冻结登录向量及授权范围字段的签名绑定。 / Verify the account QR specification, frozen login vectors, and signature binding of authorization-scope fields.
 
 use serde_json::Value;
 use tuyu_account::{

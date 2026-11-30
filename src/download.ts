@@ -1,4 +1,4 @@
-// 按产品和平台解析安装包指针，提供跳转及支持范围请求的对象下载。
+// 按产品和平台解析安装包指针，提供跳转及支持范围请求的对象下载。 / Resolve installation-package pointers by product and platform, providing redirects and object downloads with range-request support.
 
 import type { Env } from './types';
 
@@ -37,7 +37,7 @@ function objectHeaders(object: R2Object, installer: Installer): Headers {
   return headers;
 }
 
-/** Cloudflare 的 R2Range 是三分支联合类型；统一解析后才能安全生成标准范围响应头。 */
+/** Cloudflare 的 R2Range 是三分支联合类型；统一解析后才能安全生成标准范围响应头。 / Cloudflare R2Range is a three-way union; normalize it before safely generating standard range-response headers. */
 function resolvedRange(range: R2Range, size: number): { offset: number; length: number } | null {
   let offset: number;
   let length: number;
@@ -55,7 +55,7 @@ function resolvedRange(range: R2Range, size: number): { offset: number; length: 
   return { offset, length };
 }
 
-/** D1 只保存当前公开版本指针，安装包正文不进入关系数据库。 */
+/** D1 只保存当前公开版本指针，安装包正文不进入关系数据库。 / D1 stores only the current public version pointer; installation package contents do not enter the relational database. */
 export async function installerRedirect(
   env: Env, productId: DownloadProduct, value: string,
 ): Promise<Response> {
@@ -76,7 +76,7 @@ export async function installerRedirect(
   });
 }
 
-/** 固定平台、版本和资产名后流式读取 R2，禁止任意对象键访问。 */
+/** 固定平台、版本和资产名后流式读取 R2，禁止任意对象键访问。 / Fix the platform, version, and asset name before streaming from R2; arbitrary object-key access is forbidden. */
 export async function installerDownload(request: Request, env: Env, path: string[]): Promise<Response> {
   if (path[0] !== 'files') return new Response('Not found', { status: 404 });
   const productId: DownloadProduct = path[1] === 'tuyufactory' ? 'tuyufactory' : 'tuyubooking';

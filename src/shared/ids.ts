@@ -1,4 +1,4 @@
-// 生成随机业务标识并校验途遇号、账户、实例、设备和产品标识。
+// 生成随机业务标识并校验途遇号、账户、实例、设备和产品标识。 / Generate random business identifiers and validate Tuyu IDs and account, instance, device, and product identifiers.
 
 import type { ProductId } from '../types';
 

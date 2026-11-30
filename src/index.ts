@@ -1,4 +1,4 @@
-// 接收Worker请求，检查安全传输并统一转换业务错误响应。
+// 接收Worker请求，检查安全传输并统一转换业务错误响应。 / Receive Worker requests, check transport security, and consistently convert business-error responses.
 
 import { route } from './routes';
 import { ApiError, jsonResponse } from './shared/api';

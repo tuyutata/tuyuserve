@@ -1,4 +1,4 @@
-// 验证共享建表语句、SQL占位符转换及真实PostgreSQL存储行为。
+// 验证共享建表语句、SQL占位符转换及真实PostgreSQL存储行为。 / Verify shared table-creation SQL, SQL placeholder conversion, and actual PostgreSQL storage behavior.
 
 import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
@@ -17,7 +17,7 @@ function command(path, args) {
 }
 
 async function withPostgres(run) {
-  // 中文注释：PostgreSQL Unix Socket 有严格路径长度上限，测试根目录必须保持短路径。
+  // 中文注释：PostgreSQL Unix Socket 有严格路径长度上限，测试根目录必须保持短路径。 / PostgreSQL Unix sockets have strict path-length limits, so the test root must use a short path.
   const root = await mkdtemp('/tmp/tuyuserve-pg-');
   const data = join(root, 'database');
   const socket = join(root, 'socket');
@@ -110,7 +110,7 @@ test('已有旧结构被拒绝且不会旁建新表', {
 }, async () => withPostgres(async ({ root, configuration }) => {
   const pool = createPostgresPool(configuration);
   try {
-    // 中文注释：只在本测试独占临时库建立旧结构负例，生产初始化没有旧表名单或兼容分支。
+    // 中文注释：只在本测试独占临时库建立旧结构负例，生产初始化没有旧表名单或兼容分支。 / Create the old-schema negative case only in this test's exclusive temporary database; production initialization has no old-table list or compatibility branch.
     await pool.query('CREATE TABLE old_fixture (legacy_value text)');
     await assert.rejects(openStorage({ dataDirectory: join(root, 'data'),
       schemaFile: resolve('schema.sql'), postgres: configuration }), /唯一最终结构/u);

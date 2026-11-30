@@ -1,4 +1,4 @@
-// 以PostgreSQL和本地对象存储实现业务所需的数据库、KV与R2接口。
+// 以PostgreSQL和本地对象存储实现业务所需的数据库、KV与R2接口。 / Implement the required business database, KV, and R2 interfaces using PostgreSQL and local object storage.
 
 import { createHash } from 'node:crypto';
 import { mkdir, readFile } from 'node:fs/promises';
@@ -23,7 +23,7 @@ const BUSINESS_TABLE_COLUMNS = Object.freeze({
   posts: ['trip_id', 'author_id', 'post_title', 'post_body', 'media_keys', 'request_key', 'post_state', 'created_at', 'updated_at'],
 });
 
-// 中文注释：表序从唯一字段清单派生，导入、导出与结构校验共用。
+// 中文注释：表序从唯一字段清单派生，导入、导出与结构校验共用。 / Derive table order from the sole field list, shared by import, export, and schema validation.
 const BUSINESS_TABLES = Object.freeze(Object.keys(BUSINESS_TABLE_COLUMNS));
 
 const STORAGE_TABLE_COLUMNS = Object.freeze({
@@ -31,7 +31,7 @@ const STORAGE_TABLE_COLUMNS = Object.freeze({
   objects: ['object_key', 'byte_size', 'object_etag', 'http_metadata', 'custom_metadata'],
 });
 
-// 中文注释：服务内时间戳和序号必须保持 JavaScript 安全整数，禁止静默损失精度。
+// 中文注释：服务内时间戳和序号必须保持 JavaScript 安全整数，禁止静默损失精度。 / Service timestamps and sequence numbers must remain JavaScript safe integers; silent precision loss is forbidden.
 types.setTypeParser(20, (value) => {
   const parsed = Number(value);
   if (!Number.isSafeInteger(parsed)) throw new Error(`PostgreSQL BIGINT 超出安全整数范围: ${value}`);
@@ -69,7 +69,7 @@ export function createPostgresPool(configuration = postgresConfiguration()) {
   return new Pool(configuration);
 }
 
-// 中文注释：D1 使用问号占位符，Linux 适配器只转换 SQL 代码区，绝不改写字符串或注释。
+// 中文注释：D1 使用问号占位符，Linux 适配器只转换 SQL 代码区，绝不改写字符串或注释。 / D1 uses question-mark placeholders; the Linux adapter converts only SQL code and never rewrites strings or comments.
 export function postgresSql(sql) {
   let output = '';
   let position = 1;
@@ -270,7 +270,7 @@ export async function initializePostgres(pool, schemaFile) {
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
-    // 中文注释：先核对所属 public Schema，旧表或半套结构必须失败，不能旁建第二套表。
+    // 中文注释：先核对所属 public Schema，旧表或半套结构必须失败，不能旁建第二套表。 / Check the owned public schema first; old tables or a partial schema must fail instead of creating a parallel set of tables.
     const expectedColumns = { ...BUSINESS_TABLE_COLUMNS, ...STORAGE_TABLE_COLUMNS };
     const existing = await client.query(
       `SELECT table_name FROM information_schema.tables

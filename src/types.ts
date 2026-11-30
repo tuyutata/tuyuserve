@@ -1,4 +1,4 @@
-// 定义服务环境绑定、账户与商家角色及业务数据库行类型。
+// 定义服务环境绑定、账户与商家角色及业务数据库行类型。 / Define service environment bindings, account and merchant roles, and business database row types.
 
 export type ProductId =
   | 'tuyulove'
@@ -20,7 +20,7 @@ export interface Env {
   SESSION_TTL_SECONDS?: string;
 }
 
-// 中文注释：Row 和原始 JSON 的键遵循数据库/API 合同，业务局部变量遵循 TypeScript 命名。
+// 中文注释：Row 和原始 JSON 的键遵循数据库/API 合同，业务局部变量遵循 TypeScript 命名。 / Row and raw JSON keys follow database/API contracts; business-local variables follow TypeScript naming conventions.
 export interface UserRow {
   tuyu_id: string;
   user_state: UserState;

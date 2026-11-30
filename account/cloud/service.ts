@@ -1,4 +1,4 @@
-// 生成登录挑战、验证钱包签名并创建或注销途遇会话。
+// 生成登录挑战、验证钱包签名并创建或注销途遇会话。 / Generate login challenges, verify wallet signatures, and create or revoke Tuyu sessions.
 
 import { readActiveSigner, readUserByTuyuId } from './repository';
 import { ApiError, jsonResponse, parsePositiveInt, readJson } from '../../src/shared/api';
@@ -118,7 +118,7 @@ export async function createSession(request: Request, env: Env): Promise<Respons
       || signer.device_id !== challenge.device_id) {
     throw new ApiError(401, 'identity_binding_changed', '途遇号签名账户已变化，请重新登录');
   }
-  // 中文注释：挑战字段是唯一快照；复用同一构造器还原字节，不另存可派生的签名载荷。
+  // 中文注释：挑战字段是唯一快照；复用同一构造器还原字节，不另存可派生的签名载荷。 / Challenge fields are the sole snapshot; use the same constructor to reconstruct the bytes without separately storing a derivable signing payload.
   const message = signingMessage(OP_SIGN_TUYU_LOGIN, buildLoginScalePayload({
     tuyuId: challenge.tuyu_id, signerId: challenge.signer_id,
     keyRevision: challenge.key_revision, accountId: challenge.account_id,

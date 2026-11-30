@@ -1,4 +1,4 @@
-// 处理游记创建和公开查询，生成对外游记数据。
+// 处理游记创建和公开查询，生成对外游记数据。 / Handle travel-journal creation and public queries, producing the public travel-journal data.
 
 import { ApiError, jsonResponse, readJson } from '../shared/api';
 import { createId } from '../shared/ids';

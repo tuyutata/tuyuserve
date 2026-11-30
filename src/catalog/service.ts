@@ -1,4 +1,4 @@
-// 验签并发布旅行服务，校验载荷并从签名原文还原公开详情。
+// 验签并发布旅行服务，校验载荷并从签名原文还原公开详情。 / Verify signatures and publish travel services, validate payloads, and reconstruct public details from the signed original payload.
 
 import { verifyWalletSignature } from '../../account/cloud/signature';
 import { ApiError, jsonResponse, readJson } from '../shared/api';
@@ -91,7 +91,7 @@ function validatePayload(payload: ListingPayload, listingId: string, instanceId:
 }
 
 function responseListing(row: CatalogListingRow): Record<string, unknown> {
-  // 中文注释：详情只有签名原文这一真源；查询投影不重复保存币种、金额、媒体或地址。
+  // 中文注释：详情只有签名原文这一真源；查询投影不重复保存币种、金额、媒体或地址。 / The signed original payload is the sole source for details; the query projection does not duplicate currency, amounts, media, or addresses.
   const { payload } = decodePayload(row.signed_payload);
   return {
     listing_id: row.listing_id, instance_id: row.instance_id, service_kind: row.service_kind,

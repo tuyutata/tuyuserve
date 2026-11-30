@@ -1,4 +1,4 @@
-// 验证商家管理员的多对多授权及所有者权限约束。
+// 验证商家管理员的多对多授权及所有者权限约束。 / Verify many-to-many merchant-administrator authorization and owner-permission constraints.
 
 import { describe, expect, it } from 'vitest';
 import { storeSession } from '../account/cloud/session';

@@ -1,4 +1,4 @@
-# 执行途遇服务端Cloudflare目标的本仓自动化流程。
+# 执行途遇服务端Cloudflare目标的本仓自动化流程。 / Run this repository's automation flow for the TuyuServe Cloudflare target.
 
 name: tuyuserve.cloudflare
 run-name: tuyuserve.cloudflare·${{ github.run_number }}

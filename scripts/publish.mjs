@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 只读校验途遇服务端正式GitHub Release的产物和发布坐标。
+// 只读校验途遇服务端正式GitHub Release的产物和发布坐标。 / Validate the artifacts and publication coordinates of TuyuServe production GitHub Releases using read-only operations.
 
 import {createHash} from 'node:crypto';
 import {createReadStream,existsSync,lstatSync,readFileSync,readdirSync,realpathSync} from 'node:fs';
@@ -113,7 +113,7 @@ if(direct&&!process.env.NODE_TEST_CONTEXT){
  })().catch(error=>{process.stderr.write(String(error?.message||error)+'\n');process.exitCode=1;});
 }
 
-// 同文件测试仅模拟GitHub读取，绝不上传、部署或访问正式发布记录。
+// 同文件测试仅模拟GitHub读取，绝不上传、部署或访问正式发布记录。 / Tests in this file mock only GitHub reads; never upload, deploy, or access production release records.
 if(process.env.NODE_TEST_CONTEXT && process.argv.length===2 && direct){
  const {test}=await import('node:test'),{default:assert}=await import('node:assert/strict');
  const {mkdtempSync,mkdirSync,writeFileSync,rmSync,symlinkSync}=await import('node:fs');

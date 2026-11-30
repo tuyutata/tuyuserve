@@ -1,4 +1,4 @@
-// 提供测试用数据库、KV、R2、身份数据和HTTP请求辅助方法。
+// 提供测试用数据库、KV、R2、身份数据和HTTP请求辅助方法。 / Provide test database, KV, R2, identity-data, and HTTP-request helpers.
 
 import type {
   CatalogListingRow, Env, LoginChallengeRow,
@@ -269,7 +269,7 @@ export async function responseJson(response: Response): Promise<Record<string, u
   return response.json<Record<string, unknown>>();
 }
 
-// 中文注释：显式准备认证主体；写入会话不会凭空创建用户或签名绑定。
+// 中文注释：显式准备认证主体；写入会话不会凭空创建用户或签名绑定。 / Explicitly prepare the authentication principal; writing a session does not implicitly create a user or signer binding.
 export function seedIdentity(db: MemoryDb, session: SessionState): void {
   db.users.set(session.tuyu_id, {
     tuyu_id: session.tuyu_id, user_state: 'active', created_at: 1, updated_at: 1,

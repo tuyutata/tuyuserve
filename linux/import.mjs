@@ -1,4 +1,4 @@
-// 校验Cloudflare归档并导入PostgreSQL和对象目录，失败时恢复备份。
+// 校验Cloudflare归档并导入PostgreSQL和对象目录，失败时恢复备份。 / Validate Cloudflare archives and import them into PostgreSQL and the object directory, restoring backups on failure.
 
 import { createHash } from 'node:crypto';
 import {
@@ -111,7 +111,7 @@ const sourceSchema = resolve(process.env.TUYUSERVE_SCHEMA_FILE ?? defaultSchema)
 const work = await mkdtemp(join(tmpdir(), 'tuyuserve-import-'));
 const extracted = join(work, 'tuyuserve-export');
 await mkdir(dirname(dataDirectory), { recursive: true });
-// 中文注释：对象暂存区必须与正式数据目录同盘，最终 rename 才具备原子性。
+// 中文注释：对象暂存区必须与正式数据目录同盘，最终 rename 才具备原子性。 / Object staging and the production data directory must be on the same filesystem so the final rename is atomic.
 const stageRoot = await mkdtemp(join(dirname(dataDirectory), '.tuyuserve-import-'));
 const stagedObjects = join(stageRoot, 'objects');
 let pool;
@@ -302,7 +302,7 @@ try {
         ],
       );
     }
-    // 中文注释：先切换已验真的对象目录，再提交数据库；提交失败时恢复原对象目录。
+    // 中文注释：先切换已验真的对象目录，再提交数据库；提交失败时恢复原对象目录。 / Switch to the verified object directory before committing the database; restore the original object directory if the commit fails.
     await rename(currentObjects, rollbackObjects);
     previousObjectsMoved = true;
     await rename(stagedObjects, currentObjects);
@@ -310,7 +310,7 @@ try {
     await client.query('COMMIT');
   } catch (error) {
     try { await client.query('ROLLBACK'); } catch {
-      // 中文注释：连接已断开时仍必须优先恢复对象目录，数据库由导入前备份兜底。
+      // 中文注释：连接已断开时仍必须优先恢复对象目录，数据库由导入前备份兜底。 / Prioritize restoring the object directory even after the connection is lost; the pre-import backup provides database recovery.
     }
     if (objectsSwitched) {
       await rename(currentObjects, stagedObjects);

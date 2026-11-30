@@ -1,4 +1,4 @@
-//! 定义管理员状态、已验证身份、本地会话及授权断言的数据结构。
+//! 定义管理员状态、已验证身份、本地会话及授权断言的数据结构。 / Define administrator state, verified identities, local sessions, and authorization assertions.
 
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;

@@ -1,4 +1,4 @@
-// 查询途遇主体及其有效签名账户绑定。
+// 查询途遇主体及其有效签名账户绑定。 / Query Tuyu identities and their active signing-account bindings.
 
 import type { Env, TuyuSignerRow, UserRow } from '../../src/types';
 

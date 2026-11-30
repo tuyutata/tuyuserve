@@ -1,4 +1,4 @@
-//! 实现PostgreSQL管理员记录的查询、增删、改名和状态更新。
+//! 实现PostgreSQL管理员记录的查询、增删、改名和状态更新。 / Implement PostgreSQL queries, insertion, deletion, renaming, and state updates for administrator records.
 
 use time::OffsetDateTime;
 use tokio_postgres::{GenericClient, Row};

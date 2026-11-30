@@ -1,4 +1,4 @@
-// 读写签名旅行服务索引，支持幂等发布和公开列表查询。
+// 读写签名旅行服务索引，支持幂等发布和公开列表查询。 / Read and write the signed travel-service index, supporting idempotent publication and public listing queries.
 
 import type { CatalogListingRow, Env, ServiceKind } from '../types';
 

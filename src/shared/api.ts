@@ -1,4 +1,4 @@
-// 定义HTTP业务错误，解析JSON和分页参数并生成统一响应。
+// 定义HTTP业务错误，解析JSON和分页参数并生成统一响应。 / Define HTTP business errors, parse JSON and pagination parameters, and generate consistent responses.
 
 const SECURITY_HEADERS: Record<string, string> = {
   'content-type': 'application/json; charset=utf-8',
